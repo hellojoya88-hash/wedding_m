@@ -24,7 +24,7 @@ if(Date.now()>=Date.parse('2027-01-28T00:00:00+09:00')||/[?&]over\b/.test(locati
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="오수욱 ♥ 김지현 결혼합니다">
 <meta property="og:description" content="2027년 1월 17일 일요일 오전 11시 · 노비아갈라 전자관점">
-<meta property="og:image" content="https://hellojoya88-hash.github.io/wedding_m/photos/main.jpg">
+<meta property="og:image" content="https://hellojoya88-hash.github.io/wedding_m/photos/share.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="1200">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Gowun+Batang:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -146,7 +146,7 @@ textarea{min-height:96px;resize:vertical}::placeholder{color:#9a9fb0}
 .end{position:relative;min-height:clamp(600px,150vw,690px);display:grid;place-content:center;text-align:center;color:#fff;background:#6d7077;overflow:hidden;padding:80px 20px}
 .end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.end::before{content:'';position:absolute;inset:0;z-index:1;background:rgba(30,32,40,.46)}
 .end>div{position:relative;z-index:2}.end .script{font-size:37px;line-height:1.4}.end .serif{font-size:16.5px;line-height:1.95;margin:10px 0 20px}
-.pill{border:0;border-radius:30px;padding:8px 18px;font-weight:700;font-size:14px;display:inline-flex;gap:7px;align-items:center;margin:0 3px;background:#f4f5f7;color:var(--ink)}.pill.y{background:#fee500}
+.pill{border:0;border-radius:30px;padding:8px 18px;font-weight:700;font-size:14px;display:inline-flex;gap:7px;align-items:center;margin:0 3px;background:#f4f5f7;color:var(--ink)}.pill.y{background:#fee500;color:#191919}
 .end small{display:block;margin-top:18px;opacity:.8;font-size:12px}
 
 /* 떠 있는 버튼 · 메뉴 */
@@ -198,6 +198,7 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:rgba(25,28,3
 <symbol id="i-share" viewBox="0 0 24 24"><path d="m7 12 10-6M7 12l10 6" stroke="currentColor" stroke-width="2"/><circle cx="6.500" cy="12" r="3.200"/><circle cx="17.500" cy="5.600" r="3.200"/><circle cx="17.500" cy="18.400" r="3.200"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="M9.500 14.500 14.500 9.500M11 6.500l1.800-1.800a4.600 4.600 0 0 1 6.500 6.500L17.500 13M13 17.500l-1.800 1.800a4.600 4.600 0 0 1-6.500-6.500L6.500 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
 <symbol id="i-qr" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h8v8H3V3Zm2.200 2.200v3.600h3.600V5.200H5.200ZM13 3h8v8h-8V3Zm2.200 2.200v3.600h3.600V5.200h-3.600ZM3 13h8v8H3v-8Zm2.200 2.200v3.600h3.600v-3.600H5.200ZM13 13h3v3h-3v-3Zm5 0h3v3h-3v-3Zm-2.500 2.500h3v3h-3v-3ZM13 18h3v3h-3v-3Zm5 0h3v3h-3v-3Z"/></symbol>
+<symbol id="i-kakao" viewBox="0 0 24 24"><path d="M12 3.4c-5.3 0-9.6 3.4-9.6 7.6 0 2.7 1.8 5.1 4.5 6.4l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.3 0 9.6-3.4 9.6-7.7S17.3 3.4 12 3.4Z"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.500h16M4 12h16M4 17.500h16" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></symbol>
 </defs></svg>
 
@@ -255,13 +256,13 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:rgba(25,28,3
 </div>
 
 <div class="end"><img data-i="end" alt=""><div><p class="script rv">Thank You</p><p class="serif rv">소중한 분들을 모시고<br>저희 두 사람, 행복하게 잘 살겠습니다.</p><p class="thx rv">함께 축하해 주셔서 감사합니다.</p>
- <button class="pill y" data-share><svg><use href="#i-share"/></svg>공유하기</button><button class="pill" data-link><svg><use href="#i-link"/></svg>링크 복사</button><small id="song" hidden></small></div></div>
+ <button class="pill y" data-share><svg><use href="#i-kakao"/></svg>카카오톡으로 공유하기</button><button class="pill" data-link><svg><use href="#i-link"/></svg>링크 복사</button><small id="song" hidden></small></div></div>
 </main>
 
-<dialog id="menu" aria-label="메뉴"><button class="x" data-close aria-label="메뉴 닫기">✕</button><button class="m" id="mqr"><svg><use href="#i-qr"/></svg>청첩장 저장 (QR·링크)</button><button class="m" data-share><svg><use href="#i-share"/></svg>카카오톡 공유</button><div id="mlist"></div></dialog>
+<dialog id="menu" aria-label="메뉴"><button class="x" data-close aria-label="메뉴 닫기">✕</button><button class="m" id="mqr"><svg><use href="#i-qr"/></svg>청첩장 저장 (QR·링크)</button><button class="m" data-share><svg><use href="#i-kakao"/></svg>카카오톡 공유</button><div id="mlist"></div></dialog>
 <dialog id="qr" class="pop" style="text-align:center"><h2>청첩장 저장</h2><p class="mut">QR을 찍으면 이 청첩장이 열립니다.</p><div id="qrv"></div><button class="pri" id="qrs">QR 이미지 저장</button><button class="sub" data-link>링크 복사</button><button class="sub" data-close>닫기</button></dialog>
 <dialog id="view" aria-label="사진 크게 보기"><div id="stage"><img alt="" draggable="false"></div><button id="prev" aria-label="이전 사진">‹</button><button id="next" aria-label="다음 사진">›</button><button id="vx" data-close aria-label="닫기">✕</button><div id="vn"></div></dialog>
-<dialog id="maker" class="pop"><h2>받는 분께 보일 정보</h2><p class="mut">체크한 연락처·계좌만 보이는 청첩장을 보냅니다.<br>받는 분마다 골라서 보내세요.</p><div class="three"><button data-p="신랑">신랑측</button><button data-p="신부">신부측</button><button data-p="">전체</button></div><div id="picks"></div><br><button class="pri" id="mks" style="background:#fee500;color:#191919"><svg><use href="#i-share"/></svg>카카오톡으로 보내기</button><button class="sub" id="mk">이 링크 복사</button><button class="sub" id="pv">이 구성으로 미리보기</button><button class="sub" data-close>닫기</button></dialog>
+<dialog id="maker" class="pop"><h2>받는 분께 보일 정보</h2><p class="mut">체크한 연락처·계좌만 보이는 청첩장을 보냅니다.<br>받는 분마다 골라서 보내세요.</p><div class="three"><button data-p="신랑">신랑측</button><button data-p="신부">신부측</button><button data-p="">전체</button></div><div id="picks"></div><br><button class="pri" id="mks" style="background:#fee500;color:#191919"><svg><use href="#i-kakao"/></svg>카카오톡으로 보내기</button><button class="sub" id="mk">이 링크 복사</button><button class="sub" id="pv">이 구성으로 미리보기</button><button class="sub" data-close>닫기</button></dialog>
 <div id="toast" role="status" popover="manual"></div>
 
 <script>const IMG={
@@ -382,7 +383,7 @@ $('#mn').onclick=()=>$('#menu').showModal();$('#mlist').onclick=()=>$('#menu').c
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
 $('#mqr').onclick=()=>{$('#menu').close();$('#qrv').innerHTML=QR(link());$('#qr').showModal()};
 $('#qrs').onclick=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=800;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,800,800);x.drawImage(i,0,0,800,800);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='청첩장_QR.png';a.click()};const s=$('#qrv svg').cloneNode(true);s.setAttribute('width',800);s.setAttribute('height',800);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s))};
-const share=(url=link())=>{if(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized())Kakao.Share.sendDefault({objectType:'feed',content:{title:document.title,description:'1월 17일 일요일 오전 11시 · 노비아갈라 전자관점',imageUrl:new URL($('[property="og:image"]').content,location.href).href,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}}]});else if(navigator.share)navigator.share({title:document.title,url}).catch(()=>{});else copy(url)};
+const share=(url=link())=>{if(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized()){const at=url.split('#')[0]+'#loc';Kakao.Share.sendDefault({objectType:'feed',content:{title:document.title,description:'2027년 1월 17일 일요일 오전 11시\n노비아갈라 전자관점 벨라지오홀',imageUrl:$('[property="og:image"]').content,imageWidth:900,imageHeight:1200,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}},{title:'오시는 길',link:{mobileWebUrl:at,webUrl:at}}]})}else if(navigator.share)navigator.share({title:document.title,url}).catch(()=>{});else copy(url)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-copy],[data-share],[data-link]');if(!t)return;if(t.dataset.copy)copy(t.dataset.copy);else if('share'in t.dataset)share();else copy(link())});
 
 /* 보낼 정보 고르기 : 주소 끝에 ?send */
