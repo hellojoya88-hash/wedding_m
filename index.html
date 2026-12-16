@@ -64,9 +64,9 @@ button{cursor:pointer}
 @keyframes bob{50%{transform:translateY(7px)}}
 
 /* 눈 */
-#snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#snow{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;text-shadow:none}
 #snow i{position:absolute;top:-14px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.9);animation:fall linear infinite}
-@keyframes fall{to{transform:translate3d(var(--x),104vh,0)}}
+@keyframes fall{to{transform:translate3d(var(--x),calc(max(100vh,600px) + 20px),0)}}
 
 /* 타임라인 */
 .tl{position:relative}
@@ -79,7 +79,7 @@ section[data-k]{padding-top:112px}
 h2{font:700 21px/1.5 'Gowun Batang','Noto Serif KR',serif;margin-bottom:20px}
 h2+.mut{margin:-6px 0 20px;font-size:14.5px;line-height:1.85}
 .first .script{font-size:27px;color:var(--key)}
-.poem{font-size:16.5px;line-height:2.05;color:#5a5754;margin:12px 0 32px}
+.poem{font-size:16.5px;line-height:2.05;color:#5a5754;margin:12px 0 32px}.poem b{color:var(--ink);font-weight:700}
 .fam{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14.5px}
 .wide{display:block;margin-left:19px;width:calc(100% - 19px);height:auto;background:#d9dbdf}
 
@@ -124,6 +124,7 @@ h2+.mut{margin:-6px 0 20px;font-size:14.5px;line-height:1.85}
 .bus{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.bus span{border:1px solid #cfd5e2;border-radius:7px;background:#fff;padding:1px 8px;font-size:13px;font-weight:600;color:var(--key);line-height:1.7}
 #loc .car{margin:18px 0 0}.car summary svg:first-child{font-size:19px;color:var(--navy)}.car dl{padding:0 18px 18px;font-size:13.5px;line-height:1.75}.car dt{font-weight:700;margin-top:10px}.car dt:first-child{margin-top:0}.car dd{margin:0;color:#646a80}.car .tip{background:#eef1f7;border-radius:10px;padding:10px 12px;margin-bottom:14px;color:var(--ink)}.car .tip b{color:var(--key)}
 /* 계좌 */
+.acc{padding:0;margin-bottom:14px}.acc .ah{display:flex;align-items:center;gap:8px;padding:16px 18px 4px;font-weight:700}.acc .ah svg{color:var(--key)}.acc>div{padding:0 16px 16px;display:grid;gap:8px}
 details.card{padding:0;margin-bottom:14px}
 summary{list-style:none;display:flex;align-items:center;gap:8px;padding:16px 18px;font-weight:700;cursor:pointer}summary::-webkit-details-marker{display:none}
 summary svg:last-child{margin-left:auto;transition:transform .25s}details[open] summary svg:last-child{transform:rotate(180deg)}
@@ -203,19 +204,18 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:rgba(25,28,3
 </defs></svg>
 
 <div id="warn" hidden></div>
-<div id="snow" aria-hidden="true"></div>
 <button class="fab" id="snd" aria-label="배경음악 켜기/끄기" aria-pressed="false" hidden><span class="eq"><i></i><i></i><i></i><i></i></span></button>
 <button class="fab" id="mn" aria-label="메뉴 열기"><svg><use href="#i-menu"/></svg></button>
 
 <main>
-<div class="hero"><img id="im" alt="" src="photos/main.webp" fetchpriority="high">
+<div class="hero"><img id="im" alt="" src="photos/main.webp" fetchpriority="high"><div id="snow" aria-hidden="true"></div>
  <div class="t"><p class="script">Wedding Invitation</p><p class="date">2027. 01. 17 SUN</p></div>
  <div class="b"><p class="nm serif">오수욱<i>&amp;</i>김지현</p><b>2027년 1월 17일 일요일</b><span>오전 11시 · 노비아갈라 전자관점</span></div>
  <div class="dn"><svg aria-hidden="true"><use href="#i-down"/></svg></div></div>
 
 <div class="tl">
 <section class="first"><p class="script rv">Invitation</p>
- <p class="serif poem rv">(수)많은 사람 중 서로를 알아보고<br>더(욱) 깊은 사랑을 약속합니다.<br>(지)금 잡은 두 손 놓지 않고<br>(현)재보다 더 행복한 내일을 함께하겠습니다.</p>
+ <p class="serif poem rv"><b>수</b>많은 사람 중 서로를 알아보고<br>더<b>욱</b> 깊은 사랑을 약속합니다.<br><b>지</b>금 잡은 두 손 놓지 않고<br><b>현</b>재보다 더 행복한 내일을 함께하겠습니다.</p>
  <div class="fam rv"><span class="mut">이순남의 장남</span><b>오수욱</b><span class="mut">김광일 · 이분희의 딸</span><b>김지현</b></div></section>
 <img class="wide" data-i="couple" width="1461" height="1600" alt="신랑 오수욱, 신부 김지현">
 
@@ -330,7 +330,7 @@ const from={신랑:'이순남의 장남',신부:'김광일 · 이분희의 딸'}
 $('#tels').innerHTML=T.map(i=>{const p=P[i];return `<div class="card row rv"><div><small class="r">${esc(p.role)}</small><span class="serif">${esc(p.name)}</span>${from[p.role]?`<small class="mut">${from[p.role]}</small>`:''}</div><div>${dig(p.tel)?`<a class="ic" href="tel:${dig(p.tel)}" aria-label="${esc(p.name)} 전화">${ic('tel')}</a> <a class="ic" href="sms:${dig(p.tel)}" aria-label="${esc(p.name)} 문자">${ic('sms')}</a>`:''}</div></div>`}).join('');
 $('#bus').innerHTML=String(C.bus||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
 $('#contact').hidden=!T.length;$('#money').hidden=!A.length;
-$('#accts').innerHTML=['신랑','신부'].map(s=>{const l=A.filter(i=>P[i].side===s);return l.length?`<details class="card rv"><summary>${ic('heart')}${s}측 마음 전하실 곳${ic('down')}</summary><div>${l.map(i=>{const p=P[i];return `<div class="ac row"><div><small class="mut">${esc(p.role)} ${esc(p.name)} · ${esc(p.bank)}</small><b>${esc(p.acct)}</b></div><button class="cp" data-copy="${esc(p.bank)} ${esc(p.acct)}">${ic('copy')}복사</button></div>`}).join('')}</div></details>`:''}).join('');
+$('#accts').innerHTML=['신랑','신부'].map(s=>{const l=A.filter(i=>P[i].side===s);return l.length?`<div class="card rv acc"><p class="ah">${ic('heart')}${s}측 마음 전하실 곳</p><div>${l.map(i=>{const p=P[i];return `<div class="ac row"><div><small class="mut">${esc(p.role)} ${esc(p.name)} · ${esc(p.bank)}</small><b>${esc(p.acct)}</b></div><button class="cp" data-copy="${esc(p.bank)} ${esc(p.acct)}">${ic('copy')}복사</button></div>`}).join('')}</div></div>`:''}).join('');
 
 /* 달력 · 남은 시간 */
 $('#cal').innerHTML=[...'일월화수목금토'].map((d,i)=>`<span class="w${i?'':' s'}">${d}</span>`).join('')+'<span></span>'.repeat(5)+Array.from({length:31},(_,i)=>{const w=(i+5)%7;return i===16?'<span><b>17</b></span>':`<span class="${!w||!i?'s':w===6?'a':''}">${i+1}</span>`}).join('');
