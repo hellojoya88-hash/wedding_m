@@ -81,3 +81,12 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
 
 /* 처음 한 번 실행 : 시트 3개와 드라이브 폴더를 미리 만들고 권한을 승인합니다 */
 function setup() { sheet_('rsvp'); sheet_('book'); sheet_('snap'); folder_(); }
+
+/* 시트를 못 찾을 때 실행 : 탭 3개를 맨 앞으로 옮기고 「축하메시지」를 열어 둔 뒤, 실행 로그에 시트 주소를 보여 줍니다 */
+function 시트찾기() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) { Logger.log('이 스크립트가 스프레드시트에 연결돼 있지 않습니다. 스프레드시트의 「확장 프로그램 → Apps Script」에서 만든 것인지 확인하세요.'); return; }
+  ['snap', 'book', 'rsvp'].forEach(function (k) { ss.setActiveSheet(sheet_(k)); ss.moveActiveSheet(1); });
+  ss.setActiveSheet(sheet_('book'));
+  Logger.log('접수 시트 주소 : ' + ss.getUrl());
+}
