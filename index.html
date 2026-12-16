@@ -18,6 +18,8 @@ const INV={
  music:''      /* 배경음악 파일 주소 */
 };
 </script>
+<script>/* 결혼식 10일 뒤(2027년 1월 28일 0시)부터는 마지막 감사 화면만 보입니다. 미리 보려면 주소 끝에 ?over */
+if(Date.now()>=Date.parse('2027-01-28T00:00:00+09:00')||/[?&]over\b/.test(location.search))document.documentElement.classList.add('over');</script>
 <title>오수욱 ♥ 김지현 결혼합니다</title>
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="오수욱 ♥ 김지현 결혼합니다">
@@ -163,8 +165,8 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:rgba(25,28,3
 .pop h2{margin-bottom:8px}.pop p{margin-bottom:14px}#qrv{width:200px;margin:6px auto 16px}#qrv svg{width:100%;height:auto;display:block}
 #view{width:100vw;height:100%;max-width:none;max-height:none;background:rgba(12,13,18,.96);color:#fff;overflow:hidden}
 #view[open]{display:block;animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:scale(.96)}}
-#stage{position:absolute;inset:0;display:grid;place-items:center;touch-action:none;cursor:zoom-in;overflow:hidden;user-select:none;-webkit-user-select:none}#stage.z{cursor:grab}
-#stage img{max-width:100vw;max-height:86vh;max-height:86dvh;object-fit:contain;display:block;transform-origin:0 0;will-change:transform;-webkit-user-drag:none;-webkit-touch-callout:none}#stage.ease img{transition:transform .22s}
+#stage{position:absolute;inset:0;display:grid;place-items:center;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+#stage img{max-width:100vw;max-height:86vh;max-height:86dvh;object-fit:contain;display:block;transform-origin:0 0;-webkit-user-drag:none;-webkit-touch-callout:none}
 #view button{position:absolute;border:0;background:none;color:#fff;width:54px;height:54px;font-size:30px;line-height:1}
 #prev{left:2px;top:calc(50% - 27px)}#next{right:2px;top:calc(50% - 27px)}#vx{right:6px;top:calc(6px + env(safe-area-inset-top));font-size:22px!important}
 #vn{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:13px;line-height:1.5;opacity:.85;pointer-events:none;text-shadow:0 1px 4px #000}#vn small{display:block;opacity:.75}
@@ -172,6 +174,10 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:rgba(25,28,3
 #picks p{border-bottom:1px solid var(--line);padding:8px 0;margin:0}#picks label{margin-right:14px;font-size:14px}#picks input{display:inline-block;width:18px;height:18px;margin:0 5px 0 0;padding:0;vertical-align:-3px;-webkit-appearance:auto;appearance:auto}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.three button,.sub{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-weight:600}.sub{width:100%;margin-top:8px}
 #warn{position:relative;z-index:30;background:#fff2c9;color:#4d3a00;padding:14px 18px;font-size:14px;line-height:1.7;white-space:pre-line}
+/* 결혼식 10일 뒤 : 마지막 사진 화면만 */
+.over main>*:not(.end),.over .fab,.over .end .pill,.over .end small#song,.over #warn{display:none!important}
+.over main{min-height:100vh;min-height:100svh}.over .end{min-height:100vh;min-height:100svh}
+.thx{font-size:12.5px;letter-spacing:.06em;opacity:.92;margin:-6px 0 22px}.over .thx{margin-bottom:0}
 /* 스크롤하면 나타남 */
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}.js .rv.in{opacity:1;transform:none}
 @media(max-width:370px){section{padding-right:18px;padding-left:40px}section[data-k]::after{left:40px}.maps a{font-size:12px}}
@@ -248,14 +254,14 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:rgba(25,28,3
  <form data-type="book" class="card"><label class="f">이름<input name="name" placeholder="이름" maxlength="20" required></label><label class="f">축하 메시지<textarea name="msg" placeholder="따뜻한 축하의 한마디" maxlength="300" required></textarea></label><button class="pri">축하 메시지 남기기</button></form><div id="msgs"><p class="mut">첫 축하 메시지를 남겨주세요</p></div></section>
 </div>
 
-<div class="end"><img data-i="end" alt=""><div><p class="script rv">Thank You</p><p class="serif rv">소중한 분들을 모시고<br>저희 두 사람, 행복하게 잘 살겠습니다.</p>
+<div class="end"><img data-i="end" alt=""><div><p class="script rv">Thank You</p><p class="serif rv">소중한 분들을 모시고<br>저희 두 사람, 행복하게 잘 살겠습니다.</p><p class="thx rv">함께 축하해 주셔서 감사합니다.</p>
  <button class="pill y" data-share><svg><use href="#i-share"/></svg>공유하기</button><button class="pill" data-link><svg><use href="#i-link"/></svg>링크 복사</button><small id="song" hidden></small></div></div>
 </main>
 
 <dialog id="menu" aria-label="메뉴"><button class="x" data-close aria-label="메뉴 닫기">✕</button><button class="m" id="mqr"><svg><use href="#i-qr"/></svg>청첩장 저장 (QR·링크)</button><button class="m" data-share><svg><use href="#i-share"/></svg>카카오톡 공유</button><div id="mlist"></div></dialog>
 <dialog id="qr" class="pop" style="text-align:center"><h2>청첩장 저장</h2><p class="mut">QR을 찍으면 이 청첩장이 열립니다.</p><div id="qrv"></div><button class="pri" id="qrs">QR 이미지 저장</button><button class="sub" data-link>링크 복사</button><button class="sub" data-close>닫기</button></dialog>
 <dialog id="view" aria-label="사진 크게 보기"><div id="stage"><img alt="" draggable="false"></div><button id="prev" aria-label="이전 사진">‹</button><button id="next" aria-label="다음 사진">›</button><button id="vx" data-close aria-label="닫기">✕</button><div id="vn"></div></dialog>
-<dialog id="maker" class="pop"><h2>보낼 정보 고르기</h2><p class="mut">체크한 연락처·계좌만 보이는 링크를 만듭니다.</p><div class="three"><button data-p="신랑">신랑측</button><button data-p="신부">신부측</button><button data-p="">전체</button></div><div id="picks"></div><br><button class="pri" id="mk">이 링크 복사</button><button class="sub" id="pv">이 구성으로 미리보기</button><button class="sub" data-close>닫기</button></dialog>
+<dialog id="maker" class="pop"><h2>받는 분께 보일 정보</h2><p class="mut">체크한 연락처·계좌만 보이는 청첩장을 보냅니다.<br>받는 분마다 골라서 보내세요.</p><div class="three"><button data-p="신랑">신랑측</button><button data-p="신부">신부측</button><button data-p="">전체</button></div><div id="picks"></div><br><button class="pri" id="mks" style="background:#fee500;color:#191919"><svg><use href="#i-share"/></svg>카카오톡으로 보내기</button><button class="sub" id="mk">이 링크 복사</button><button class="sub" id="pv">이 구성으로 미리보기</button><button class="sub" data-close>닫기</button></dialog>
 <div id="toast" role="status" popover="manual"></div>
 
 <script>const IMG={
@@ -335,29 +341,20 @@ tick();setInterval(tick,1000);
 
 /* 갤러리 : 작은 사진(t…)이 없으면 큰 사진(g…)으로 대신 */
 const lost=[],gone=s=>{if(!lost.includes(s))lost.push(s);warn()};
-let n=0,Z={s:1,x:0,y:0},fit=()=>{};const show=i=>{n=(i+GAL.length)%GAL.length;$('#stage img').src=pic(GAL[n]);$('#vn').innerHTML=`${n+1} / ${GAL.length}<small>${matchMedia('(pointer:coarse)').matches?'두 번 누르거나 두 손가락으로 벌리면 더 커져요':'사진을 누르면 더 커져요'}</small>`;fit()};
+let n=0;const show=i=>{n=(i+GAL.length)%GAL.length;$('#stage img').src=pic(GAL[n]);$('#vn').textContent=`${n+1} / ${GAL.length}`};
 GAL.forEach((s,i)=>{const b=document.createElement('button'),m=new Image();b.setAttribute('aria-label',`웨딩 사진 ${i+1} 크게 보기`);m.loading='lazy';m.alt='';
  m.onerror=()=>{const t=m.getAttribute('src'),g=pic(s);if(t!==g)m.src=g;else{b.hidden=true;gone(s)}};m.src=pic(s.replace('photos/g','photos/t'));b.onclick=()=>{show(i);$('#view').showModal()};b.append(m);$('#grid').append(b)});
 $('#gal').hidden=!GAL.length;
 $('#prev').onclick=()=>show(n-1);$('#next').onclick=()=>show(n+1);
 $('#view').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
-{/* 확대 : 두 번 누르기 · 두 손가락 · 마우스 클릭/휠,  이동 : 끌기,  넘기기 : 옆으로 밀기 */
-const v=$('#stage'),m=$('#stage img'),pt=new Map();let g=null,tap=0,moved=0;
-const put=()=>{const w=m.offsetWidth,h=m.offsetHeight,l=m.offsetLeft,t=m.offsetTop,W=v.clientWidth,H=v.clientHeight,c=(p,o,sz,box)=>sz*Z.s<=box?(box-sz*Z.s)/2-o:Math.min(-o,Math.max(box-sz*Z.s-o,p));
- Z.x=c(Z.x,l,w,W);Z.y=c(Z.y,t,h,H);m.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`;v.classList.toggle('z',Z.s>1.01)};
-const zoom=(s2,cx,cy)=>{s2=Math.min(5,Math.max(1,s2));const l=m.offsetLeft,t=m.offsetTop,k=s2/Z.s;Z.x=cx-l-(cx-l-Z.x)*k;Z.y=cy-t-(cy-t-Z.y)*k;Z.s=s2;put()};
-fit=()=>{v.classList.remove('ease');Z={s:1,x:0,y:0};m.style.transform='';v.classList.remove('z');pt.clear();g=null};
-const ease=()=>{v.classList.add('ease');setTimeout(()=>v.classList.remove('ease'),240)},mid=()=>{const [a,b]=[...pt.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)||1}};
-v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);pt.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pt.size===1){moved=0;g={x:e.clientX,y:e.clientY,zx:Z.x,zy:Z.y,one:1}}else if(pt.size===2){moved=1e6;g={...mid(),s:Z.s}}};
-v.onpointermove=e=>{if(!pt.has(e.pointerId)||!g)return;pt.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(pt.size===2&&g.d){const c=mid();Z.x+=c.x-g.x;Z.y+=c.y-g.y;zoom(g.s*c.d/g.d,c.x,c.y);g.x=c.x;g.y=c.y}
- else if(g.one){const dx=e.clientX-g.x,dy=e.clientY-g.y;moved=Math.max(moved,Math.hypot(dx,dy));if(Z.s>1.01){Z.x=g.zx+dx;Z.y=g.zy+dy;put()}}};
-const up=e=>{if(!pt.has(e.pointerId))return;pt.delete(e.pointerId);const o=g;if(pt.size){const p=[...pt.values()][0];g={x:p.x,y:p.y,zx:Z.x,zy:Z.y,one:1};moved=1e6;return}g=null;if(!o||!o.one||e.type==='pointercancel')return;
- const dx=e.clientX-o.x,dy=e.clientY-o.y;
- if(Z.s<=1.01&&moved<1e6&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))return show(n+(dx<0?1:-1));
- if(moved>8)return;const t=Date.now(),big=()=>{ease();Z.s>1.01?zoom(1):zoom(2.5,e.clientX,e.clientY);tap=0};
- if(e.pointerType==='mouse'){if(e.target===m||v.contains(e.target))big()}else if(t-tap<320)big();else tap=t};
-v.onpointerup=v.onpointercancel=up;v.addEventListener('wheel',e=>{e.preventDefault();zoom(Z.s*(e.deltaY<0?1.18:1/1.18),e.clientX,e.clientY)},{passive:false});addEventListener('resize',()=>fit());
+{/* 크게 보기 : 확대는 하지 않고, 옆으로 밀면 다음 사진 */
+const v=$('#stage');let sx=null,sy=0,many=0;
+v.onpointerdown=e=>{if(sx!==null){many=1;return}many=0;sx=e.clientX;sy=e.clientY};
+v.onpointerup=e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(!many&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(n+(dx<0?1:-1))};
+v.onpointercancel=()=>{sx=null};
+/* 아이폰에서 두 손가락으로 벌려도 화면이 커지지 않게 */
+['gesturestart','gesturechange'].forEach(t=>$('#view').addEventListener(t,e=>e.preventDefault()));
+$('#view').addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 /* 화살표 위에서 밀어도 넘어가게 */
 ['#prev','#next'].forEach(q=>{let x=0;const b=$(q);b.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});b.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>30){e.preventDefault();show(n+(d<0?1:-1))}});b.style.touchAction='none'})}
 
@@ -386,15 +383,15 @@ $('#mn').onclick=()=>$('#menu').showModal();$('#mlist').onclick=()=>$('#menu').c
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
 $('#mqr').onclick=()=>{$('#menu').close();$('#qrv').innerHTML=QR(link());$('#qr').showModal()};
 $('#qrs').onclick=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=800;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,800,800);x.drawImage(i,0,0,800,800);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='청첩장_QR.png';a.click()};const s=$('#qrv svg').cloneNode(true);s.setAttribute('width',800);s.setAttribute('height',800);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s))};
-const share=()=>{const url=link();if(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized())Kakao.Share.sendDefault({objectType:'feed',content:{title:document.title,description:'1월 17일 일요일 오전 11시 · 노비아갈라 전자관점',imageUrl:new URL($('[property="og:image"]').content,location.href).href,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}}]});else if(navigator.share)navigator.share({title:document.title,url}).catch(()=>{});else copy(url)};
+const share=(url=link())=>{if(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized())Kakao.Share.sendDefault({objectType:'feed',content:{title:document.title,description:'1월 17일 일요일 오전 11시 · 노비아갈라 전자관점',imageUrl:new URL($('[property="og:image"]').content,location.href).href,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}}]});else if(navigator.share)navigator.share({title:document.title,url}).catch(()=>{});else copy(url)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-copy],[data-share],[data-link]');if(!t)return;if(t.dataset.copy)copy(t.dataset.copy);else if('share'in t.dataset)share();else copy(link())});
 
 /* 보낼 정보 고르기 : 주소 끝에 ?send */
 $('#picks').innerHTML=P.map((p,i)=>`<p><b>${esc(p.side)}측 ${esc(p.role)} ${esc(p.name)}</b><br><label><input type="checkbox" name="c" value="${i}" checked>연락처</label>${p.acct?`<label><input type="checkbox" name="a" value="${i}" checked>계좌</label>`:''}</p>`).join('');
 $$('[data-p]').forEach(b=>b.onclick=()=>$$('#picks input').forEach(x=>x.checked=!b.dataset.p||P[x.value].side===b.dataset.p));
 const made=()=>{const u=new URL(link());for(const k of['c','a'])u.searchParams.set(k,$$(`#picks [name=${k}]:checked`).map(x=>x.value).join(''));return u.href};
-$('#mk').onclick=()=>copy(made());$('#pv').onclick=()=>location.href=made();
-if(Q.has('send')&&P.length)$('#maker').showModal();
+$('#mk').onclick=()=>copy(made());$('#mks').onclick=()=>share(made());$('#pv').onclick=()=>location.href=made();
+if(Q.has('send')&&P.length&&!document.documentElement.classList.contains('over'))$('#maker').showModal();
 
 /* 참석 여부 · 사진 · 방명록 전송 (기존 접수 주소 그대로) */
 const shrink=async f=>{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)};
