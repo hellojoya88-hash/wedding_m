@@ -24,7 +24,7 @@ if(Date.now()>=Date.parse('2027-01-28T00:00:00+09:00')||/[?&]over\b/.test(locati
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="오수욱 ♥ 김지현 결혼합니다">
 <meta property="og:description" content="2027년 1월 17일 일요일 오전 11시 · 노비아갈라 전자관점">
-<meta property="og:image" content="https://hellojoya88-hash.github.io/wedding_m/photos/share.jpg"><meta property="og:image:width" content="900"><meta property="og:image:height" content="1200">
+<meta property="og:image" content="https://hellojoya88-hash.github.io/wedding_m/photos/share.gif"><meta property="og:image:width" content="600"><meta property="og:image:height" content="800">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Gowun+Batang:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
@@ -383,7 +383,7 @@ $('#mn').onclick=()=>$('#menu').showModal();$('#mlist').onclick=()=>$('#menu').c
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
 $('#mqr').onclick=()=>{$('#menu').close();$('#qrv').innerHTML=QR(link());$('#qr').showModal()};
 $('#qrs').onclick=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=800;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,800,800);x.drawImage(i,0,0,800,800);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='청첩장_QR.png';a.click()};const s=$('#qrv svg').cloneNode(true);s.setAttribute('width',800);s.setAttribute('height',800);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s))};
-const share=(url=link())=>{if(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized()){const at=url.split('#')[0]+'#loc';Kakao.Share.sendDefault({objectType:'feed',content:{title:document.title,description:'2027년 1월 17일 일요일 오전 11시\n노비아갈라 전자관점 벨라지오홀',imageUrl:$('[property="og:image"]').content,imageWidth:900,imageHeight:1200,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}},{title:'식장 위치보기',link:{mobileWebUrl:at,webUrl:at}}]})}else if(navigator.share)navigator.share({title:document.title,url}).catch(()=>{});else copy(url)};
+const share=(url=link())=>{if(window.Kakao&&Kakao.isInitialized&&Kakao.isInitialized()){const at=url.split('#')[0]+'#loc';Kakao.Share.sendDefault({objectType:'feed',content:{title:document.title,description:'2027년 1월 17일 일요일 오전 11시\n노비아갈라 전자관점 벨라지오홀',imageUrl:$('[property="og:image"]').content,imageWidth:600,imageHeight:800,link:{mobileWebUrl:url,webUrl:url}},buttons:[{title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}},{title:'식장 위치보기',link:{mobileWebUrl:at,webUrl:at}}]})}else if(navigator.share)navigator.share({title:document.title,url}).catch(()=>{});else copy(url)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-copy],[data-share],[data-link]');if(!t)return;if(t.dataset.copy)copy(t.dataset.copy);else if('share'in t.dataset)share();else copy(link())});
 
 /* 보낼 정보 고르기 : 주소 끝에 ?send */
