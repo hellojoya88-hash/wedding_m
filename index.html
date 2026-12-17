@@ -371,9 +371,9 @@ if(C.kakaoKey){
 }else gmap();
 
 /* 음악 : 처음 화면을 누르면 시작, 왼쪽 위 버튼으로 켜고 끔 */
-if(C.music){const au=new Audio(C.music),b=$('#snd');au.loop=true;au.preload='none';b.hidden=false;
+if(C.music){const au=new Audio(C.music),b=$('#snd');au.loop=true;au.preload='auto';b.hidden=false;
  const set=()=>{b.classList.toggle('on',!au.paused);b.setAttribute('aria-pressed',!au.paused)};au.onplay=au.onpause=set;au.onerror=()=>{b.hidden=true;gone(C.music)};
- const first=e=>{document.removeEventListener('click',first);if(!b.contains(e.target))au.play().catch(()=>{})};document.addEventListener('click',first);
+ /* 열자마자 재생을 시도하고, 브라우저가 막으면 화면을 처음 만지는 순간 재생 */const EV=['pointerup','touchend','click','keydown'],stop=()=>EV.forEach(t=>document.removeEventListener(t,first,true)),first=e=>{if(!b.contains(e.target))au.play().catch(()=>{})};EV.forEach(t=>document.addEventListener(t,first,true));au.addEventListener('play',stop);au.play().catch(()=>{});
  b.onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause()});
  if(C.musicTitle){$('#song').hidden=false;$('#song').textContent='♪ '+C.musicTitle}}
 
