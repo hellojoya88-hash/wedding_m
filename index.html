@@ -109,6 +109,10 @@ h2+.mut{margin:-6px 0 20px;font-size:14.5px;line-height:1.85}
 .grid button:hover img{transform:scale(1.03)}
 .grid img[src$="/t6.webp"]{object-position:bottom}.grid img[src$="/t16.webp"]{object-position:50% 25%}.grid img[src$="/t17.webp"]{object-position:bottom}.grid img[src$="/t18.webp"]{object-position:top}
 
+.gwrap{position:relative;overflow:hidden;transition:max-height .6s ease}
+.gwrap.fold::after{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--fade,110px);background:linear-gradient(rgba(250,252,254,0),var(--paper) 90%);pointer-events:none}
+.more{display:flex;align-items:center;gap:5px;margin:4px auto 0;border:0;background:none;color:var(--key);font-weight:700;font-size:15px;padding:8px 16px}
+.more svg{font-size:16px}
 /* 오시는 길 */
 #loc .serif{font-weight:700;font-size:17.5px;line-height:1.5}
 .addr{margin:12px 0 10px;font-size:14px}
@@ -223,7 +227,7 @@ dialog{border:0;padding:0;color:inherit}dialog::backdrop{background:rgba(25,28,3
 <section data-k="THE WEDDING DAY" id="day"><div class="card rv"><p class="num dt">2027년 1월 17일 일요일</p><p class="mut">오전 11시</p><div class="cal" id="cal"></div>
  <div class="cd" id="cd"><div><b class="num">-</b><small>DAYS</small></div><div><b class="num">-</b><small>HOUR</small></div><div><b class="num">-</b><small>MIN</small></div><div><b class="num">-</b><small>SEC</small></div></div><p id="dd"></p></div></section>
 
-<section data-k="GALLERY" id="gal"><h2 class="rv">우리의 순간</h2><div class="grid" id="grid"></div></section>
+<section data-k="GALLERY" id="gal"><h2 class="rv">우리의 순간</h2><div class="gwrap" id="gw"><div class="grid" id="grid"></div></div><button class="more" id="more" type="button" hidden>더보기<svg aria-hidden="true"><use href="#i-down"/></svg></button></section>
 
 <section data-k="LOCATION" id="loc"><h2 class="rv" style="margin-bottom:8px">오시는 길</h2>
  <p class="serif">노비아갈라 전자관점</p><p class="mut">벨라지오홀</p>
@@ -345,6 +349,10 @@ let n=0;const show=i=>{n=(i+GAL.length)%GAL.length;$('#stage img').src=pic(GAL[n
 GAL.forEach((s,i)=>{const b=document.createElement('button'),m=new Image();b.setAttribute('aria-label',`웨딩 사진 ${i+1} 크게 보기`);m.loading='lazy';m.alt='';
  m.onerror=()=>{const t=m.getAttribute('src'),g=pic(s);if(t!==g)m.src=g;else{b.hidden=true;gone(s)}};m.src=pic(s.replace('photos/g','photos/t'));b.onclick=()=>{show(i);$('#view').showModal()};b.append(m);$('#grid').append(b)});
 $('#gal').hidden=!GAL.length;
+/* 갤러리 접기 : 3줄 반만 보이고 4번째 줄은 흐리게, 더보기를 누르면 모두 펼침 */
+{const gw=$('#gw'),mb=$('#more'),fold=()=>{if(!gw.classList.contains('fold'))return;const b=$('#grid button:not([hidden])');if(!b)return;const h=b.offsetHeight;gw.style.maxHeight=(h*3.5+6*3)+'px';gw.style.setProperty('--fade',(h*.8)+'px')};
+ if(GAL.length>6){gw.classList.add('fold');mb.hidden=false;fold();addEventListener('resize',fold);
+  mb.onclick=()=>{gw.style.maxHeight=gw.scrollHeight+'px';gw.classList.remove('fold');mb.hidden=true;setTimeout(()=>gw.style.maxHeight='none',650)}}}
 $('#prev').onclick=()=>show(n-1);$('#next').onclick=()=>show(n+1);
 $('#view').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
 {/* 크게 보기 : 확대는 하지 않고, 옆으로 밀면 다음 사진 */
